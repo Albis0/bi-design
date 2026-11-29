@@ -1,35 +1,35 @@
 {
-  "name": "bidesign",
-  "private": true,
-  "version": "0.1.0",
-  "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
-    "preview": "vite preview",
-    "tauri": "tauri"
-  },
-  "dependencies": {
-    "@monaco-editor/react": "^4.7.0",
-    "@phosphor-icons/react": "^2.1.10",
-    "@tauri-apps/api": "^2.13.0",
-    "@tauri-apps/plugin-dialog": "~2",
-    "@tauri-apps/plugin-fs": "~2",
-    "@tauri-apps/plugin-opener": "^2.7.3",
-    "@tauri-apps/plugin-store": "~2",
-    "monaco-editor": "^0.58.0",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "xslt-polyfill": "^1.0.38"
-  },
-  "devDependencies": {
-    "@biomejs/biome": "^2.6.9",
-    "@playwright/test": "^1.65.1",
-    "@tauri-apps/cli": "^2.13.0",
-    "@types/react": "^19.3.3",
-    "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.0",
-    "typescript": "~6.0.3",
-    "vite": "^8.4.0"
-  }
+	"name": "bidesign",
+	"private": true,
+	"version": "0.1.0",
+	"type": "module",
+	"scripts": {
+		"dev": "vite",
+		"build": "tsc && vite build",
+		"preview": "vite preview",
+		"tauri": "tauri"
+	},
+	"dependencies": {
+		"@monaco-editor/react": "^4.7.0",
+		"@phosphor-icons/react": "^2.1.10",
+		"@tauri-apps/api": "^2.13.0",
+		"@tauri-apps/plugin-dialog": "~2",
+		"@tauri-apps/plugin-fs": "~2",
+		"@tauri-apps/plugin-opener": "^2.7.3",
+		"@tauri-apps/plugin-store": "~2",
+		"monaco-editor": "^0.58.0",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
+		"xslt-polyfill": "^1.0.38"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.9",
+		"@playwright/test": "^1.65.1",
+		"@tauri-apps/cli": "^2.13.0",
+		"@types/react": "^19.3.3",
+		"@types/react-dom": "^19.3.0",
+		"@vitejs/plugin-react": "^6.3.0",
+		"typescript": "~6.0.3",
+		"vite": "^8.4.0"
+	}
 }

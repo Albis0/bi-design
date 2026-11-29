@@ -1,37 +1,35 @@
 .toolbar-wrapper {
-    background-color: var(--bg-1);
-    padding: 20px;
-    display: flex;
-    gap: 20px;
-    width: 100vw;
-    height: 10vh;
-    min-height: 80px;
+	background-color: var(--bg-1);
+	padding: 20px;
+	display: flex;
+	gap: 20px;
+	width: 100vw;
+	height: 10vh;
+	min-height: 80px;
 }
 
 .toolbar-button {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
 
-    color: var(--text);
-    font-family: var(--font-ui);
-    font-size: var(--font-size);
-    background-color: transparent;
-    user-select: none;
-    border: none;
-    cursor: pointer;
+	color: var(--text);
+	font-family: var(--font-ui);
+	font-size: clamp(9px, 1vw, 13px);
+	background-color: transparent;
+	user-select: none;
+	border: none;
+	cursor: pointer;
 
-    transition: .2s ease;
+	transition: 0.2s ease;
 
-    
-    &:active {
-        transform: scale(0.95);
-    }
+	&:active {
+		transform: scale(0.95);
+	}
 }
 
-
 .toolbar-icon {
-    color: var(--text-2);
+	color: var(--text-2);
 }
