@@ -1,13 +1,33 @@
 import { open } from "@tauri-apps/plugin-dialog";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import CodeEditor from "./components/CodeEditor.tsx";
 import Preview from "./components/Preview.tsx";
 import Toolbar from "./components/Toolbar.tsx";
-
+import transform from "./transform.ts";
 import "./App.css";
 import { readTextFile } from "@tauri-apps/plugin-fs";
 
 function App() {
+	const [html, setHtml] = useState("");
+	const [xsltText, setXsltText] = useState("");
+	const [xmlText, setXmlText] = useState("");
+
+	useEffect(() => {
+		async function fetchTemplate() {
+			const response = await fetch("/fatura.xml");
+			setXmlText(await response.text());
+		}
+		fetchTemplate();
+	}, []);
+
+	useEffect(() => {
+		if (!xsltText || !xmlText) {
+			return;
+		}
+
+		setHtml(transform({ xmlText, xsltText }));
+	}, [xsltText, xmlText]);
+
 	async function onOpen() {
 		const filePath = await open({
 			multiple: false,
@@ -24,10 +44,8 @@ function App() {
 		}
 
 		const file = await readTextFile(filePath);
-		setHtml(file);
-		console.log(file);
+		setXsltText(file);
 	}
-	const [html, setHtml] = useState("");
 
 	return (
 		<div className="page-wrapper">
