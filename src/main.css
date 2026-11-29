@@ -1,0 +1,52 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    background-color: var(--bg-0);
+}
+:root {
+    /* ────────── Zeminler  ───────────────────── */
+    --bg-0: #0d1f23;
+    /* en dip: uygulama zemini, editör arkası */
+    --bg-1: #132e35;
+    /* paneller, toolbar, status bar */
+    --bg-2: #1c3a42;
+    /* hover, seçili tab */
+    --bg-3: #2d4a53;
+    /* aktif/basılı durum */
+
+    /* ────────── Yazı ───────────────────── */
+    --text: #e3e8ea;
+    --text-2: #afb3b7;
+    --text-muted: #69818d;
+    --text-disabled: #5a636a;
+
+    /* ────────── Çizgiler ───────────────────── */
+    --border: #2d4a53;
+    --border-strong: #69818d;
+
+    /* ────────── Vurgu  ───────────────────── */
+    --accent: #4fb3bf;
+    --accent-hover: #6cc6d0;
+    --accent-text: #0d1f23;
+
+    /* ────────── Durum renkleri ───────────────────── */
+    --error: #e06c75;
+    --warning: #e5c07b;
+    --success: #98c379;
+    --info: #61afef;
+
+    /* ────────── Yazı tipleri ───────────────────────── */
+    --font-ui: "Segoe UI", system-ui, sans-serif;
+    --font-code: "Cascadia Code", Consolas, monospace;
+    --font-size: 13px;
+
+    /* ────────── Ölçüler ───────────────────── */
+    --toolbar-h: 40px;
+    --statusbar-h: 24px;
+    --radius: 4px;
+    --gap: 8px;
+}
+
