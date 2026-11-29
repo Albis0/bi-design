@@ -25,7 +25,15 @@ function App() {
 			return;
 		}
 
-		setHtml(transform({ xmlText, xsltText }));
+		const timerID = setTimeout(() => {
+			try {
+				setHtml(transform({ xmlText, xsltText }));
+			} catch (error) {
+				console.error(error);
+			}
+		}, 300);
+
+		return () => clearTimeout(timerID);
 	}, [xsltText, xmlText]);
 
 	async function onOpen() {
@@ -52,7 +60,7 @@ function App() {
 			<Toolbar onOpen={onOpen} />
 
 			<div className="editor-wrapper">
-				<CodeEditor />
+				<CodeEditor xsltText={xsltText} setXsltText={setXsltText} />
 				<Preview html={html} />
 			</div>
 		</div>

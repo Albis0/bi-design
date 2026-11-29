@@ -1,11 +1,10 @@
 .toolbar-wrapper {
 	background-color: var(--bg-1);
-	padding: 20px;
+	padding: 10px 20px;
 	display: flex;
 	gap: 20px;
-	width: 100vw;
-	height: 10vh;
-	min-height: 80px;
+	height: var(--toolbar-h);
+	flex-shrink: 0;
 }
 
 .toolbar-button {

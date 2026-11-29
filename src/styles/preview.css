@@ -1,5 +1,5 @@
 .preview-iframe {
 	border: none;
-	width: 100%;
+	flex: 1;
 	height: 100%;
 }

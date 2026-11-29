@@ -9,11 +9,11 @@ function Toolbar({ onOpen }: { onOpen: () => Promise<void> }) {
 				className="open-file toolbar-button"
 				onClick={onOpen}
 			>
-				<FolderOpenIcon size={32} className="toolbar-icon" />
+				<FolderOpenIcon size={24} className="toolbar-icon" />
 				<span>Aç</span>
 			</button>
 			<button type="button" className="save-file toolbar-button">
-				<FloppyDiskBackIcon size={32} className="toolbar-icon" />
+				<FloppyDiskBackIcon size={24} className="toolbar-icon" />
 				<span>Kaydet</span>
 			</button>
 		</div>

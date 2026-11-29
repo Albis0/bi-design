@@ -3,29 +3,32 @@
 	padding: 0;
 	box-sizing: border-box;
 }
+
 body {
 	background-color: var(--bg-0);
+	color: var(--text);
 }
+
 :root {
 	/* ────────── Zeminler  ───────────────────── */
-	--bg-0: #0d1f23;
+	--bg-0: #0f1419;
 	/* en dip: uygulama zemini, editör arkası */
-	--bg-1: #132e35;
+	--bg-1: #161c24;
 	/* paneller, toolbar, status bar */
-	--bg-2: #1c3a42;
+	--bg-2: #1f2833;
 	/* hover, seçili tab */
-	--bg-3: #2d4a53;
+	--bg-3: #2a3644;
 	/* aktif/basılı durum */
 
 	/* ────────── Yazı ───────────────────── */
-	--text: #e3e8ea;
-	--text-2: #afb3b7;
-	--text-muted: #69818d;
-	--text-disabled: #5a636a;
+	--text: #e6edf3;
+	--text-2: #a9b4c0;
+	--text-muted: #6b7886;
+	--text-disabled: #4a5561;
 
 	/* ────────── Çizgiler ───────────────────── */
-	--border: #2d4a53;
-	--border-strong: #69818d;
+	--border: #263040;
+	--border-strong: #3a4859;
 
 	/* ────────── Vurgu  ───────────────────── */
 	--accent: #4fb3bf;
@@ -44,7 +47,7 @@ body {
 	--font-size: 13px;
 
 	/* ────────── Ölçüler ───────────────────── */
-	--toolbar-h: 40px;
+	--toolbar-h: 80px;
 	--statusbar-h: 24px;
 	--radius: 4px;
 	--gap: 8px;
