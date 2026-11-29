@@ -1,6 +1,6 @@
 import "../styles/preview.css";
 
-function Preview() {
+function Preview({ html }) {
 	return <div>Preview</div>;
 }
 

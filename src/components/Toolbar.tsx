@@ -1,10 +1,14 @@
 import { FloppyDiskBackIcon, FolderOpenIcon } from "@phosphor-icons/react";
 import "../styles/toolbar.css";
 
-function Toolbar() {
+function Toolbar({ onOpen }) {
 	return (
 		<div className="toolbar-wrapper">
-			<button type="button" className="open-file toolbar-button">
+			<button
+				type="button"
+				className="open-file toolbar-button"
+				onClick={onOpen}
+			>
 				<FolderOpenIcon size={32} className="toolbar-icon" />
 				<span>Aç</span>
 			</button>
