@@ -6,6 +6,7 @@ import Toolbar from "./components/Toolbar.tsx";
 import transform from "./transform.ts";
 import "./App.css";
 import { readTextFile } from "@tauri-apps/plugin-fs";
+import { Group, Panel, Separator } from "react-resizable-panels";
 
 function App() {
 	const [html, setHtml] = useState("");
@@ -31,7 +32,7 @@ function App() {
 			} catch (error) {
 				console.error(error);
 			}
-		}, 300);
+		}, 500);
 
 		return () => clearTimeout(timerID);
 	}, [xsltText, xmlText]);
@@ -59,10 +60,15 @@ function App() {
 		<div className="page-wrapper">
 			<Toolbar onOpen={onOpen} />
 
-			<div className="editor-wrapper">
-				<CodeEditor xsltText={xsltText} setXsltText={setXsltText} />
-				<Preview html={html} />
-			</div>
+			<Group className="editor-wrapper">
+				<Panel defaultSize="30" minSize="15">
+					<CodeEditor xsltText={xsltText} setXsltText={setXsltText} />
+				</Panel>
+				<Separator className="panel-separator" />
+				<Panel minSize="20">
+					<Preview html={html} />
+				</Panel>
+			</Group>
 		</div>
 	);
 }
