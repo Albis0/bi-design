@@ -1,10 +1,11 @@
-import { open, save } from "@tauri-apps/plugin-dialog";
+import { message, open, save } from "@tauri-apps/plugin-dialog";
 import { useEffect, useState } from "react";
 import CodeEditor from "./components/CodeEditor.tsx";
 import Preview from "./components/Preview.tsx";
 import Toolbar from "./components/Toolbar.tsx";
 import transform from "./transform.ts";
 import "./App.css";
+import { getCurrentWindow } from "@tauri-apps/api/window";
 import { readTextFile, writeTextFile } from "@tauri-apps/plugin-fs";
 import { Group, Panel, Separator } from "react-resizable-panels";
 
@@ -13,6 +14,10 @@ function App() {
 	const [xsltText, setXsltText] = useState("");
 	const [xmlText, setXmlText] = useState("");
 	const [xsltPath, setXsltPath] = useState("");
+	const [savedText, setSavedText] = useState("");
+
+	const isDirty = xsltText !== savedText;
+
 	useEffect(() => {
 		async function fetchTemplate() {
 			const response = await fetch("/fatura.xml");
@@ -35,6 +40,51 @@ function App() {
 		return () => clearTimeout(timerID);
 	}, [xsltText, xmlText]);
 
+	useEffect(() => {
+		function handleKeyDown(event: KeyboardEvent) {
+			if (event.ctrlKey && event.key === "s") {
+				event.preventDefault();
+				onSave();
+			}
+		}
+		window.addEventListener("keydown", handleKeyDown);
+		return () => window.removeEventListener("keydown", handleKeyDown);
+		// biome-ignore lint/correctness/useExhaustiveDependencies: re-subscribing every render is cheap, useCallback later
+	}, [onSave]);
+
+	useEffect(() => {
+		const unlistenPromise = getCurrentWindow().onCloseRequested(
+			async (event) => {
+				if (!isDirty) return;
+
+				event.preventDefault();
+
+				const answer = await message("Kaydedilmemiş değişiklikler var", {
+					title: "bi.design",
+					kind: "warning",
+					buttons: { yes: "Kaydet", no: "Kaydetme", cancel: "Vazgeç" },
+				});
+				if (answer === "Kaydet") {
+					if (!xsltPath) {
+						await onSaveAs();
+						return;
+					}
+					await onSave();
+					await getCurrentWindow().destroy();
+				}
+
+				if (answer === "Kaydetme") {
+					await getCurrentWindow().destroy();
+				}
+			},
+		);
+
+		return () => {
+			unlistenPromise.then((unlisten) => unlisten());
+		};
+		// biome-ignore lint/correctness/useExhaustiveDependencies: re-subscribing every render is cheap, useCallback later
+	}, [isDirty, xsltPath, onSave, onSaveAs]);
+
 	async function onOpen() {
 		const filePath = await open({
 			multiple: false,
@@ -51,11 +101,16 @@ function App() {
 		const file = await readTextFile(filePath);
 		setXsltText(file);
 		setXsltPath(filePath);
+		setSavedText(file);
 	}
 
 	async function onSave() {
-		if (!xsltPath) return;
+		if (!xsltPath) {
+			await onSaveAs();
+			return;
+		}
 		await writeTextFile(xsltPath, xsltText);
+		setSavedText(xsltText);
 	}
 
 	async function onSaveAs() {
@@ -67,6 +122,7 @@ function App() {
 
 		await writeTextFile(newPath, xsltText);
 		setXsltPath(newPath);
+		setSavedText(xsltText);
 	}
 	return (
 		<div className="page-wrapper">
