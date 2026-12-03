@@ -14,6 +14,7 @@ function App() {
 	const [xsltText, setXsltText] = useState("");
 	const [xmlText, setXmlText] = useState("");
 	const [xsltPath, setXsltPath] = useState("");
+	const [xmlPath, setXmlPath] = useState("");
 	const [savedText, setSavedText] = useState("");
 
 	const isDirty = xsltText !== savedText;
@@ -124,9 +125,32 @@ function App() {
 		setXsltPath(newPath);
 		setSavedText(xsltText);
 	}
+
+	async function onOpenXml() {
+		const xmlFilePath = await open({
+			multiple: false,
+			filters: [
+				{
+					name: "data",
+					extensions: ["xml"],
+				},
+			],
+		});
+
+		if (!xmlFilePath) return;
+
+		const xmlFile = await readTextFile(xmlFilePath);
+		setXmlText(xmlFile);
+	}
+
 	return (
 		<div className="page-wrapper">
-			<Toolbar onOpen={onOpen} onSave={onSave} onSaveAs={onSaveAs} />
+			<Toolbar
+				onOpen={onOpen}
+				onSave={onSave}
+				onSaveAs={onSaveAs}
+				onOpenXml={onOpenXml}
+			/>
 
 			<Group className="editor-wrapper">
 				<Panel defaultSize="30" minSize="15">
