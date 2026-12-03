@@ -11,16 +11,32 @@ import { Group, Panel, Separator } from "react-resizable-panels";
 
 function App() {
 	const [html, setHtml] = useState("");
-	const [xsltText, setXsltText] = useState("");
-	const [xmlText, setXmlText] = useState("");
-	const [xsltPath, setXsltPath] = useState("");
-	const [xmlPath, setXmlPath] = useState("");
-	const [savedText, setSavedText] = useState("");
+	const [xmlText, setXmlText] = useState(
+		sessionStorage.getItem("xmlText") ?? "",
+	);
+	const [xsltText, setXsltText] = useState(
+		sessionStorage.getItem("xsltText") ?? "",
+	);
+	const [xsltPath, setXsltPath] = useState(
+		sessionStorage.getItem("xsltPath") ?? "",
+	);
+	// const [xmlPath, setXmlPath] = useState("");
+	const [savedText, setSavedText] = useState(
+		sessionStorage.getItem("savedText") ?? "",
+	);
 
 	const isDirty = xsltText !== savedText;
 
 	useEffect(() => {
+		sessionStorage.setItem("xsltText", xsltText);
+		sessionStorage.setItem("xsltPath", xsltPath);
+		sessionStorage.setItem("savedText", savedText);
+		sessionStorage.setItem("xmlText", xmlText);
+	}, [xsltText, xsltPath, savedText, xmlText]);
+
+	useEffect(() => {
 		async function fetchTemplate() {
+			if (sessionStorage.getItem("xmlText")) return;
 			const response = await fetch("/fatura.xml");
 			setXmlText(await response.text());
 		}
