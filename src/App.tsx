@@ -20,19 +20,27 @@ function App() {
 	const [xsltPath, setXsltPath] = useState(
 		sessionStorage.getItem("xsltPath") ?? "",
 	);
-	// const [xmlPath, setXmlPath] = useState("");
+	const [xmlPath, setXmlPath] = useState(
+		sessionStorage.getItem("xmlPath") ?? "",
+	);
+	const [savedXml, setSavedXml] = useState(
+		sessionStorage.getItem("savedXml") ?? "",
+	);
 	const [savedText, setSavedText] = useState(
 		sessionStorage.getItem("savedText") ?? "",
 	);
 	const [activeTab, setActiveTab] = useState("preview");
 	const isDirty = xsltText !== savedText;
+	const isXmlDirty = xmlPath !== "" && xmlText !== savedXml;
 
 	useEffect(() => {
 		sessionStorage.setItem("xsltText", xsltText);
 		sessionStorage.setItem("xsltPath", xsltPath);
 		sessionStorage.setItem("savedText", savedText);
 		sessionStorage.setItem("xmlText", xmlText);
-	}, [xsltText, xsltPath, savedText, xmlText]);
+		sessionStorage.setItem("xmlPath", xmlPath);
+		sessionStorage.setItem("savedXml", savedXml);
+	}, [xsltText, xsltPath, savedText, xmlText, xmlPath, savedXml]);
 
 	useEffect(() => {
 		async function fetchTemplate() {
@@ -72,7 +80,7 @@ function App() {
 	useEffect(() => {
 		const unlistenPromise = getCurrentWindow().onCloseRequested(
 			async (event) => {
-				if (!isDirty) return;
+				if (!isDirty && !isXmlDirty) return;
 
 				event.preventDefault();
 
@@ -100,7 +108,7 @@ function App() {
 			unlistenPromise.then((unlisten) => unlisten());
 		};
 		// biome-ignore lint/correctness/useExhaustiveDependencies: re-subscribing every render is cheap, useCallback later
-	}, [isDirty, xsltPath, onSave, onSaveAs]);
+	}, [isDirty, isXmlDirty, xsltPath, onSave, onSaveAs]);
 
 	async function onOpen() {
 		const filePath = await open({
@@ -128,6 +136,11 @@ function App() {
 		}
 		await writeTextFile(xsltPath, xsltText);
 		setSavedText(xsltText);
+
+		if (xmlPath !== "") {
+			await writeTextFile(xmlPath, xmlText);
+			setSavedXml(xmlText);
+		}
 	}
 
 	async function onSaveAs() {
@@ -157,6 +170,8 @@ function App() {
 
 		const xmlFile = await readTextFile(xmlFilePath);
 		setXmlText(xmlFile);
+		setXmlPath(xmlFilePath);
+		setSavedXml(xmlFile);
 	}
 
 	return (
