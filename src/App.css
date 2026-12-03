@@ -10,11 +10,40 @@
 	flex: 1;
 	min-height: 0;
 }
+
 .panel-separator {
 	width: 20px;
 	background-color: var(--bg-2);
 	border: 3px solid var(--border);
+
 	&:hover {
 		background-color: var(--bg-3);
 	}
+}
+
+.right-panel {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+
+	> :last-child {
+		flex: 1;
+		min-height: 0;
+	}
+}
+
+.panel-button {
+	padding: 2px;
+	border-radius: 5px;
+	width: 80px;
+	height: 25px;
+	margin: 2px;
+	cursor: pointer;
+	background-color: var(--bg-1);
+	color: var(--text-2);
+	border: 1px solid var(--border);
+}
+
+.panel-button.active {
+	color: var(--text);
 }

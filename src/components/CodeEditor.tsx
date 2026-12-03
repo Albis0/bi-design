@@ -2,11 +2,11 @@ import "../styles/code-editor.css";
 import { Editor } from "@monaco-editor/react";
 
 function CodeEditor({
-	xsltText,
-	setXsltText,
+	text,
+	setText,
 }: {
-	xsltText: string;
-	setXsltText: (next: string) => void;
+	text: string;
+	setText: (next: string) => void;
 }) {
 	return (
 		<div className="code-editor">
@@ -14,8 +14,8 @@ function CodeEditor({
 				language="xml"
 				theme="vs-dark"
 				height={"100%"}
-				value={xsltText}
-				onChange={(next) => setXsltText(next ?? "")}
+				value={text}
+				onChange={(next) => setText(next ?? "")}
 			/>
 		</div>
 	);

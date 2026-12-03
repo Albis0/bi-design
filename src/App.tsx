@@ -24,7 +24,7 @@ function App() {
 	const [savedText, setSavedText] = useState(
 		sessionStorage.getItem("savedText") ?? "",
 	);
-
+	const [activeTab, setActiveTab] = useState("preview");
 	const isDirty = xsltText !== savedText;
 
 	useEffect(() => {
@@ -170,11 +170,41 @@ function App() {
 
 			<Group className="editor-wrapper">
 				<Panel defaultSize="30" minSize="15">
-					<CodeEditor xsltText={xsltText} setXsltText={setXsltText} />
+					<CodeEditor text={xsltText} setText={setXsltText} />
 				</Panel>
 				<Separator className="panel-separator" />
 				<Panel minSize="20">
-					<Preview html={html} />
+					<div className="right-panel">
+						<div className="tabs">
+							<button
+								type="button"
+								className={
+									activeTab === "preview"
+										? "panel-button active"
+										: "panel-button"
+								}
+								onClick={() => {
+									setActiveTab("preview");
+								}}
+							>
+								Önizleme
+							</button>
+							<button
+								type="button"
+								className={
+									activeTab === "xml" ? "panel-button active" : "panel-button"
+								}
+								onClick={() => setActiveTab("xml")}
+							>
+								xml
+							</button>
+						</div>
+						{activeTab === "preview" ? (
+							<Preview html={html} />
+						) : (
+							<CodeEditor text={xmlText} setText={setXmlText} />
+						)}
+					</div>
 				</Panel>
 			</Group>
 		</div>
