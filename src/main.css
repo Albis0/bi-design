@@ -1,4 +1,138 @@
-* {
+/* ═══════════════════════════════════════════════════════════════
+   bi.Design — tasarım değişkenleri (design tokens)
+
+   Kural: CSS yazarken elle piksel/renk uydurma, buradan seç.
+     boşluk (padding, margin, gap)  → --space-1 … --space-8
+     köşe yuvarlaklığı              → --radius-sm / --radius / --radius-lg
+     yazı boyutu                    → --font-size-xs … --font-size-xl
+     ikon boyutu                    → --icon-sm / --icon / --icon-lg
+     renk                           → --bg-*, --text-*, --border*, --accent*
+   Bir değer listede yoksa önce buraya ekle, sonra kullan.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ────────── Ortak ölçüler (iki temada da aynı) ────────── */
+:root {
+	/* Yazı tipleri */
+	--font-ui: "Segoe UI", system-ui, sans-serif;
+	--font-code: "Cascadia Code", Consolas, monospace;
+
+	/* Yazı boyutları */
+	--font-size-xs: 11px; /* küçük etiket, ipucu */
+	--font-size-sm: 12px; /* sekme, toolbar yazısı */
+	--font-size: 13px; /* varsayılan */
+	--font-size-lg: 15px; /* başlık */
+	--font-size-xl: 18px; /* büyük başlık */
+
+	--font-weight: 400;
+	--font-weight-strong: 600;
+
+	/* Boşluk ölçeği: 2px ince ayar, gerisi 4'ün katları */
+	--space-1: 2px;
+	--space-2: 4px;
+	--space-3: 8px;
+	--space-4: 12px;
+	--space-5: 16px;
+	--space-6: 20px;
+	--space-7: 24px;
+	--space-8: 32px;
+
+	/* Köşe yuvarlaklığı */
+	--radius-sm: 3px;
+	--radius: 4px;
+	--radius-lg: 8px;
+
+	/* İkon boyutları (Fluent ikonları 16/20/24 gelir) */
+	--icon-sm: 16px;
+	--icon: 20px;
+	--icon-lg: 24px;
+
+	/* Sabit yükseklikler */
+	--toolbar-h: 80px;
+	--tabs-h: 32px;
+	--statusbar-h: 24px;
+	--control-h: 28px; /* buton, input, sekme butonu */
+
+	/* Kenarlık kalınlığı */
+	--border-w: 1px;
+
+	/* Hareket */
+	--transition: 0.15s ease;
+
+	/* Eski isimler (kullanan yer kalmayınca silinebilir) */
+	--gap: var(--space-3);
+}
+
+/* ────────── Koyu tema (varsayılan) ────────── */
+:root,
+:root[data-theme="dark"] {
+	color-scheme: dark; /* scrollbar vb. yerel parçalar koyu çizilsin */
+
+	/* Zeminler: 0 en dip, 3 en üst katman */
+	--bg-0: #0f1419; /* uygulama zemini, editör arkası */
+	--bg-1: #161c24; /* paneller, toolbar, status bar */
+	--bg-2: #1f2833; /* hover, seçili sekme */
+	--bg-3: #2a3644; /* aktif / basılı durum */
+
+	/* Yazı */
+	--text: #e6edf3; /* ana yazı */
+	--text-2: #a9b4c0; /* ikincil yazı, ikonlar */
+	--text-muted: #6b7886; /* açıklama, pasif sekme */
+	--text-disabled: #4a5561; /* kullanılamayan */
+
+	/* Çizgiler */
+	--border: #263040;
+	--border-strong: #3a4859;
+
+	/* Vurgu */
+	--accent: #4fb3bf;
+	--accent-hover: #6cc6d0;
+	--accent-text: #0d1f23; /* vurgu zemini üstündeki yazı */
+
+	/* Durum renkleri */
+	--error: #e06c75;
+	--warning: #e5c07b;
+	--success: #98c379;
+	--info: #61afef;
+
+	/* Gölge */
+	--shadow: 0 4px 16px rgb(0 0 0 / 0.4);
+}
+
+/* ────────── Açık tema ──────────
+   Açmak için: document.documentElement.dataset.theme = "light"
+   Monaco tarafında da theme="vs" verilmeli. */
+:root[data-theme="light"] {
+	color-scheme: light;
+
+	--bg-0: #f3f5f8;
+	--bg-1: #ffffff;
+	--bg-2: #e9edf2;
+	--bg-3: #dce2e9;
+
+	--text: #1f2328;
+	--text-2: #4b5662;
+	--text-muted: #6e7781;
+	--text-disabled: #a5aeb8;
+
+	--border: #d6dce3;
+	--border-strong: #b4bec9;
+
+	--accent: #17808b;
+	--accent-hover: #126a74;
+	--accent-text: #ffffff;
+
+	--error: #cf222e;
+	--warning: #9a6700;
+	--success: #1a7f37;
+	--info: #0969da;
+
+	--shadow: 0 4px 16px rgb(31 35 40 / 0.12);
+}
+
+/* ────────── Sıfırlama ────────── */
+*,
+*::before,
+*::after {
 	margin: 0;
 	padding: 0;
 	box-sizing: border-box;
@@ -7,48 +141,6 @@
 body {
 	background-color: var(--bg-0);
 	color: var(--text);
-}
-
-:root {
-	/* ────────── Zeminler  ───────────────────── */
-	--bg-0: #0f1419;
-	/* en dip: uygulama zemini, editör arkası */
-	--bg-1: #161c24;
-	/* paneller, toolbar, status bar */
-	--bg-2: #1f2833;
-	/* hover, seçili tab */
-	--bg-3: #2a3644;
-	/* aktif/basılı durum */
-
-	/* ────────── Yazı ───────────────────── */
-	--text: #e6edf3;
-	--text-2: #a9b4c0;
-	--text-muted: #6b7886;
-	--text-disabled: #4a5561;
-
-	/* ────────── Çizgiler ───────────────────── */
-	--border: #263040;
-	--border-strong: #3a4859;
-
-	/* ────────── Vurgu  ───────────────────── */
-	--accent: #4fb3bf;
-	--accent-hover: #6cc6d0;
-	--accent-text: #0d1f23;
-
-	/* ────────── Durum renkleri ───────────────────── */
-	--error: #e06c75;
-	--warning: #e5c07b;
-	--success: #98c379;
-	--info: #61afef;
-
-	/* ────────── Yazı tipleri ───────────────────────── */
-	--font-ui: "Segoe UI", system-ui, sans-serif;
-	--font-code: "Cascadia Code", Consolas, monospace;
-	--font-size: 13px;
-
-	/* ────────── Ölçüler ───────────────────── */
-	--toolbar-h: 80px;
-	--statusbar-h: 24px;
-	--radius: 4px;
-	--gap: 8px;
+	font-family: var(--font-ui);
+	font-size: var(--font-size);
 }
