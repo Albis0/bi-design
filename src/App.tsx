@@ -12,6 +12,8 @@ import { readTextFile, writeTextFile } from "@tauri-apps/plugin-fs";
 import { Group, Panel, Separator } from "react-resizable-panels";
 
 function App() {
+	const [theme, setTheme] = useState(localStorage.getItem("theme") ?? "dark");
+
 	const [html, setHtml] = useState("");
 	const [xmlText, setXmlText] = useState(
 		sessionStorage.getItem("xmlText") ?? "",
@@ -36,11 +38,15 @@ function App() {
 	const isXmlDirty = xmlPath !== "" && xmlText !== savedXml;
 
 	const [isSettingsActive, setIsSettingsActive] = useState(false);
-    const toggleClassName = isSettingsActive ? "" : "settings-active"
+	const toggleClassName = isSettingsActive ? "" : "settings-active";
 	function toggleSettings(): void {
 		setIsSettingsActive((isSettingsActive) => !isSettingsActive);
 	}
-	
+
+	useEffect(() => {
+		document.documentElement.dataset.theme = theme;
+	}, [theme]);
+
 	useEffect(() => {
 		sessionStorage.setItem("xsltText", xsltText);
 		sessionStorage.setItem("xsltPath", xsltPath);
@@ -48,7 +54,8 @@ function App() {
 		sessionStorage.setItem("xmlText", xmlText);
 		sessionStorage.setItem("xmlPath", xmlPath);
 		sessionStorage.setItem("savedXml", savedXml);
-	}, [xsltText, xsltPath, savedText, xmlText, xmlPath, savedXml]);
+		localStorage.setItem("theme", theme);
+	}, [xsltText, xsltPath, savedText, xmlText, xmlPath, savedXml, theme]);
 
 	useEffect(() => {
 		async function fetchTemplate() {
@@ -202,7 +209,7 @@ function App() {
 
 			<Group className="editor-wrapper">
 				<Panel defaultSize="30" minSize="15">
-					<CodeEditor text={xsltText} setText={setXsltText} />
+					<CodeEditor text={xsltText} setText={setXsltText} theme={theme} />
 				</Panel>
 				<Separator className="panel-separator" />
 				<Panel minSize="20">
@@ -234,13 +241,20 @@ function App() {
 						{activeTab === "preview" ? (
 							<Preview html={html} />
 						) : (
-							<CodeEditor text={xmlText} setText={setXmlText} />
+							<CodeEditor text={xmlText} setText={setXmlText} theme={theme}/>
 						)}
 					</div>
 				</Panel>
 			</Group>
 
-			{<Settings toggleSettings={toggleSettings} toggleClassName={toggleClassName} />}
+			{
+				<Settings
+					toggleSettings={toggleSettings}
+					toggleClassName={toggleClassName}
+					theme={theme}
+					setTheme={setTheme}
+				/>
+			}
 		</div>
 	);
 }

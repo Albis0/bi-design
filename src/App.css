@@ -4,6 +4,7 @@
 	height: 100vh;
 	position: relative;
 	overflow: hidden;
+    transition: .5s ease;
 }
 
 .editor-wrapper {
