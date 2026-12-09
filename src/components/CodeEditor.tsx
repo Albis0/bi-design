@@ -14,7 +14,7 @@ function CodeEditor({
 		<div className="code-editor">
 			<Editor
 				language="xml"
-				theme={theme === "dark" ? "vs-dark" : "vs-light"}
+				theme={theme === "dark" ? "vs-dark" : "vs"}
 				height={"100%"}
 				options={{ scrollBeyondLastLine: false }}
 				value={text}
