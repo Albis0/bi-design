@@ -24,16 +24,16 @@
 	}
 }
 
-.settings-nav{
-    min-height: 40px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0px 10px;
+.settings-nav {
+	min-height: 40px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 0px 10px;
 }
-.theme-wrapper{
-    cursor: pointer;
-    background-color: var(--bg-3);
-    padding: 10px;
-    border-radius: 10px;
+.theme-wrapper {
+	cursor: pointer;
+	background-color: var(--bg-3);
+	padding: 10px;
+	border-radius: 10px;
 }

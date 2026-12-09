@@ -4,7 +4,7 @@
 	height: 100vh;
 	position: relative;
 	overflow: hidden;
-    transition: .5s ease;
+	transition: 0.5s ease;
 }
 
 .editor-wrapper {
@@ -35,18 +35,4 @@
 	}
 }
 
-.panel-button {
-	padding: 2px;
-	border-radius: 5px;
-	width: 80px;
-	height: 25px;
-	margin: 2px;
-	cursor: pointer;
-	background-color: var(--bg-1);
-	color: var(--text-2);
-	border: 1px solid var(--border);
-}
 
-.panel-button.active {
-	color: var(--text);
-}
