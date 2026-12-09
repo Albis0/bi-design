@@ -1,16 +1,3 @@
-/* ═══════════════════════════════════════════════════════════════
-   bi.Design — tasarım değişkenleri (design tokens)
-
-   Kural: CSS yazarken elle piksel/renk uydurma, buradan seç.
-     boşluk (padding, margin, gap)  → --space-1 … --space-8
-     köşe yuvarlaklığı              → --radius-sm / --radius / --radius-lg
-     yazı boyutu                    → --font-size-xs … --font-size-xl
-     ikon boyutu                    → --icon-sm / --icon / --icon-lg
-     renk                           → --bg-*, --text-*, --border*, --accent*
-   Bir değer listede yoksa önce buraya ekle, sonra kullan.
-   ═══════════════════════════════════════════════════════════════ */
-
-/* ────────── Ortak ölçüler (iki temada da aynı) ────────── */
 :root {
 	/* Yazı tipleri */
 	--font-ui: "Segoe UI", system-ui, sans-serif;

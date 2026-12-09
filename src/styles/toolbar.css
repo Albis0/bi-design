@@ -2,11 +2,29 @@
 	background-color: var(--bg-1);
 	padding: 10px 20px;
 	display: flex;
-	gap: 20px;
+	justify-content: space-between;
 	height: var(--toolbar-h);
 	flex-shrink: 0;
 }
+.toolbar-left {
+	display: flex;
+	gap: 20px;
+}
+.toolbar-right {
+	display: flex;
+	padding: 10px 20px;
 
+	.toolbar-icon {
+		transition: 0.3s ease;
+
+		&:active {
+			transform: scale(0.95);
+		}
+		&:hover {
+			transform: rotate(-90deg);
+		}
+	}
+}
 .toolbar-button {
 	display: flex;
 	flex-direction: column;

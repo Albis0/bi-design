@@ -14,6 +14,7 @@ function CodeEditor({
 				language="xml"
 				theme="vs-dark"
 				height={"100%"}
+				options={{ scrollBeyondLastLine: false }}
 				value={text}
 				onChange={(next) => setText(next ?? "")}
 			/>

@@ -2,6 +2,7 @@ import { message, open, save } from "@tauri-apps/plugin-dialog";
 import { useEffect, useState } from "react";
 import CodeEditor from "./components/CodeEditor.tsx";
 import Preview from "./components/Preview.tsx";
+import Settings from "./components/Settings.tsx";
 import Toolbar from "./components/Toolbar.tsx";
 import transform from "./transform.ts";
 import "./App.css";
@@ -33,6 +34,18 @@ function App() {
 	const isDirty = xsltText !== savedText;
 	const isXmlDirty = xmlPath !== "" && xmlText !== savedXml;
 
+	const [isSettingsActive, setIsSettingsActive] = useState(false);
+	const [classNames, setClassNames] = useState("settings-chevron");
+	function toggleSettings(): void {
+		setIsSettingsActive((isSettingsActive) => !isSettingsActive);
+		if (isSettingsActive) {
+			setClassNames("settings-wrapper settings-active");
+			return;
+		} else {
+			setClassNames("settings-wrapper");
+			return;
+		}
+	}
 	useEffect(() => {
 		sessionStorage.setItem("xsltText", xsltText);
 		sessionStorage.setItem("xsltPath", xsltPath);
@@ -181,6 +194,7 @@ function App() {
 				onSave={onSave}
 				onSaveAs={onSaveAs}
 				onOpenXml={onOpenXml}
+				toggleSettings={toggleSettings}
 			/>
 
 			<Group className="editor-wrapper">
@@ -222,6 +236,8 @@ function App() {
 					</div>
 				</Panel>
 			</Group>
+
+			{<Settings toggleSettings={toggleSettings} classNames={classNames} />}
 		</div>
 	);
 }
