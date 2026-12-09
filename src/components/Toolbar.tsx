@@ -1,9 +1,11 @@
 import {
-	CodeBlock24Regular,
-	FolderOpen24Regular,
-	Save24Regular,
-	SaveEdit24Regular,
+	ArrowClockwise24Filled,
+	CodeBlock24Filled,
+	FolderOpen24Filled,
+	Save24Filled,
+	SaveEdit24Filled,
 	Settings24Filled,
+	WindowDevTools24Filled,
 } from "@fluentui/react-icons";
 import "../styles/toolbar.css";
 
@@ -13,12 +15,16 @@ function Toolbar({
 	onSaveAs,
 	onOpenXml,
 	toggleSettings,
+	onRefresh,
+	onDevTools,
 }: {
 	onOpen: () => Promise<void>;
 	onSave: () => Promise<void>;
 	onSaveAs: () => Promise<void>;
 	onOpenXml: () => Promise<void>;
 	toggleSettings: () => void;
+	onRefresh: () => void;
+	onDevTools: () => void;
 }) {
 	return (
 		<div className="toolbar-wrapper">
@@ -28,15 +34,23 @@ function Toolbar({
 					className="open-file toolbar-button"
 					onClick={onOpen}
 				>
-					<FolderOpen24Regular className="toolbar-icon" />
+					<FolderOpen24Filled className="toolbar-icon" />
 					<span>Aç</span>
+				</button>
+				<button
+					type="button"
+					className="save-file toolbar-button"
+					onClick={onOpenXml}
+				>
+					<CodeBlock24Filled className="toolbar-icon" />
+					<span>XML Aç</span>
 				</button>
 				<button
 					type="button"
 					className="save-file toolbar-button"
 					onClick={onSave}
 				>
-					<Save24Regular className="toolbar-icon" />
+					<Save24Filled className="toolbar-icon" />
 					<span>Kaydet</span>
 				</button>
 				<button
@@ -44,16 +58,16 @@ function Toolbar({
 					className="save-file toolbar-button"
 					onClick={onSaveAs}
 				>
-					<SaveEdit24Regular className="toolbar-icon" />
+					<SaveEdit24Filled className="toolbar-icon" />
 					<span>Farklı Kaydet</span>
 				</button>
-				<button
-					type="button"
-					className="save-file toolbar-button"
-					onClick={onOpenXml}
-				>
-					<CodeBlock24Regular className="toolbar-icon" />
-					<span>xml Aç</span>
+				<button type="button" className="toolbar-button" onClick={onRefresh}>
+					<ArrowClockwise24Filled className="toolbar-icon" />
+					<span>Yenile</span>
+				</button>
+				<button type="button" className="toolbar-button" onClick={onDevTools}>
+					<WindowDevTools24Filled className="toolbar-icon" />
+					<span>DevTools</span>
 				</button>
 			</div>
 			<div className="toolbar-right">
@@ -62,7 +76,7 @@ function Toolbar({
 					className="toolbar-button"
 					onClick={toggleSettings}
 				>
-					<Settings24Filled className="toolbar-icon" />
+					<Settings24Filled className="settings-icon toolbar-icon" />
 				</button>
 			</div>
 		</div>

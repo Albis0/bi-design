@@ -14,7 +14,7 @@
 	display: flex;
 	padding: 10px 20px;
 
-	.toolbar-icon {
+	.settings-icon {
 		transition: 0.3s ease;
 
 		&:active {
@@ -31,7 +31,7 @@
 	align-items: center;
 	justify-content: center;
 	gap: 5px;
-
+	min-width: 40px;
 	color: var(--text);
 	font-family: var(--font-ui);
 	font-size: clamp(9px, 1vw, 13px);

@@ -6,6 +6,7 @@ import Settings from "./components/Settings.tsx";
 import Toolbar from "./components/Toolbar.tsx";
 import transform from "./transform.ts";
 import "./App.css";
+import { invoke } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { readTextFile, writeTextFile } from "@tauri-apps/plugin-fs";
 import { Group, Panel, Separator } from "react-resizable-panels";
@@ -187,6 +188,12 @@ function App() {
 		setSavedXml(xmlFile);
 	}
 
+	function onRefresh() {
+		window.location.reload();
+	}
+	function onDevTools() {
+		return invoke<void>("open_devtools");
+	}
 	return (
 		<div className="page-wrapper">
 			<Toolbar
@@ -195,6 +202,8 @@ function App() {
 				onSaveAs={onSaveAs}
 				onOpenXml={onOpenXml}
 				toggleSettings={toggleSettings}
+				onRefresh={onRefresh}
+				onDevTools={onDevTools}
 			/>
 
 			<Group className="editor-wrapper">
