@@ -3,13 +3,13 @@ import "../styles/settings.css";
 
 function Settings({
 	toggleSettings,
-	classNames,
+	toggleClassName,
 }: {
 	toggleSettings: () => void;
-	classNames: string;
+	toggleClassName: string;
 }) {
 	return (
-		<div className={classNames}>
+		<div className={`settings-wrapper  ${toggleClassName} `}>
 			<div className="settings-nav">
 				<ChevronRight24Filled
 					className="settings-chevron"

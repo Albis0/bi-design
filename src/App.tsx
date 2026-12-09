@@ -36,17 +36,11 @@ function App() {
 	const isXmlDirty = xmlPath !== "" && xmlText !== savedXml;
 
 	const [isSettingsActive, setIsSettingsActive] = useState(false);
-	const [classNames, setClassNames] = useState("settings-chevron");
+    const toggleClassName = isSettingsActive ? "" : "settings-active"
 	function toggleSettings(): void {
 		setIsSettingsActive((isSettingsActive) => !isSettingsActive);
-		if (isSettingsActive) {
-			setClassNames("settings-wrapper settings-active");
-			return;
-		} else {
-			setClassNames("settings-wrapper");
-			return;
-		}
 	}
+	
 	useEffect(() => {
 		sessionStorage.setItem("xsltText", xsltText);
 		sessionStorage.setItem("xsltPath", xsltPath);
@@ -246,7 +240,7 @@ function App() {
 				</Panel>
 			</Group>
 
-			{<Settings toggleSettings={toggleSettings} classNames={classNames} />}
+			{<Settings toggleSettings={toggleSettings} toggleClassName={toggleClassName} />}
 		</div>
 	);
 }
