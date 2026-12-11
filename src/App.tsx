@@ -38,7 +38,9 @@ function App() {
 	const isDirty = xsltText !== savedText;
 	const isXmlDirty = xmlPath !== "" && xmlText !== savedXml;
 	const [docError, setDocError] = useState("");
-
+	const [isAutoSaveOn, setIsAutoSaveOn] = useState(
+		localStorage.getItem("isAutoSaveOn") === "true",
+	);
 	const [isSettingsActive, setIsSettingsActive] = useState(false);
 	const toggleClassName = isSettingsActive ? "" : "settings-active";
 	function toggleSettings(): void {
@@ -57,7 +59,17 @@ function App() {
 		sessionStorage.setItem("xmlPath", xmlPath);
 		sessionStorage.setItem("savedXml", savedXml);
 		localStorage.setItem("theme", theme);
-	}, [xsltText, xsltPath, savedText, xmlText, xmlPath, savedXml, theme]);
+		localStorage.setItem("isAutoSaveOn", String(isAutoSaveOn));
+	}, [
+		xsltText,
+		xsltPath,
+		savedText,
+		xmlText,
+		xmlPath,
+		savedXml,
+		theme,
+		isAutoSaveOn,
+	]);
 
 	useEffect(() => {
 		async function fetchTemplate() {
@@ -68,22 +80,19 @@ function App() {
 		fetchTemplate();
 	}, []);
 
+	// biome-ignore lint/correctness/useExhaustiveDependencies: texts restart the debounce timer, onSave is intentionally omitted
 	useEffect(() => {
-		if (!xsltText || !xmlText) return;
+		if (!isAutoSaveOn) return;
+		if (!isDirty && !isXmlDirty) return;
+		if (!xsltPath) return;
 
 		const timerID = setTimeout(() => {
-			try {
-				setHtml(transform({ xmlText, xsltText }));
-				setDocError("");
-			} catch (error) {
-				setDocError(error instanceof Error ? error.message : String(error));
-			}
-		}, 500);
-
+			onSave();
+		}, 1200);
 		return () => clearTimeout(timerID);
-	}, [xsltText, xmlText]);
+	}, [isAutoSaveOn, isDirty, xsltPath, isXmlDirty, xsltText, xmlText]);
 
-    useEffect(() => {
+	useEffect(() => {
 		if (!xsltText || !xmlText) return;
 
 		const timerID = setTimeout(() => {
@@ -252,6 +261,8 @@ function App() {
 					toggleClassName={toggleClassName}
 					theme={theme}
 					setTheme={setTheme}
+					isAutoSaveOn={isAutoSaveOn}
+					setIsAutoSaveOn={setIsAutoSaveOn}
 				/>
 			}
 		</div>

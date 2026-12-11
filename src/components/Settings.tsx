@@ -12,16 +12,16 @@ function Settings({
 	toggleClassName,
 	theme,
 	setTheme,
+	isAutoSaveOn,
+	setIsAutoSaveOn,
 }: {
 	toggleSettings: () => void;
 	toggleClassName: string;
 	theme: string;
 	setTheme: (next: string) => void;
+	isAutoSaveOn: boolean;
+	setIsAutoSaveOn: (next: boolean) => void;
 }) {
-	const [isAutoSaveOn, setIsAutoSaveOn] = useState(
-		localStorage.getItem("isAutoSaveOn") === "true",
-	);
-
 	function changeTheme() {
 		const next = theme === "dark" ? "light" : "dark";
 		if (!document.startViewTransition) {
@@ -57,11 +57,10 @@ function Settings({
 						aria-checked={isAutoSaveOn}
 						className={"switch"}
 						onClick={() => {
-							localStorage.setItem("isAutoSaveOn", String(isAutoSaveOn));
 							setIsAutoSaveOn(!isAutoSaveOn);
 						}}
 					>
-						<span   className={`switch-knob  ${isAutoSaveOn ? "on" : ""}`} />
+						<span className={`switch-knob  ${isAutoSaveOn ? "on" : ""}`} />
 					</button>
 				</div>
 			</div>
