@@ -83,6 +83,21 @@ function App() {
 		return () => clearTimeout(timerID);
 	}, [xsltText, xmlText]);
 
+    useEffect(() => {
+		if (!xsltText || !xmlText) return;
+
+		const timerID = setTimeout(() => {
+			try {
+				setHtml(transform({ xmlText, xsltText }));
+				setDocError("");
+			} catch (error) {
+				setDocError(error instanceof Error ? error.message : String(error));
+			}
+		}, 500);
+
+		return () => clearTimeout(timerID);
+	}, [xsltText, xmlText]);
+
 	useEffect(() => {
 		function handleKeyDown(event: KeyboardEvent) {
 			if (event.ctrlKey && event.key === "s") {

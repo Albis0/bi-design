@@ -21,7 +21,7 @@ function transform({
 	if (xsltError) {
 		throw new Error(`XSLT: ${formatParsererror(xsltError)}`);
 	}
-	const xmlError = xsltDoc.querySelector("parsererror");
+	const xmlError = xmlDoc.querySelector("parsererror");
 	if (xmlError) {
 		throw new Error(`XML: ${formatParsererror(xmlError)}`);
 	}

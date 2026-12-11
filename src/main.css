@@ -85,9 +85,7 @@
 	--shadow: 0 4px 16px rgb(0 0 0 / 0.4);
 }
 
-/* ────────── Açık tema ──────────
-   Açmak için: document.documentElement.dataset.theme = "light"
-   Monaco tarafında da theme="vs" verilmeli. */
+/* ────────── Açık tema ────────── */
 :root[data-theme="light"] {
 	color-scheme: light;
 

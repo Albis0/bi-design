@@ -1,39 +1,76 @@
 .settings-wrapper {
-	background-color: var(--bg-2);
-	padding: 10px;
-	position: absolute;
-	transform: translateX(0px);
-	right: 10px;
-	top: 20px;
-	width: 400px;
-	height: calc(100vh - 30px);
-	border-radius: 10px;
-	z-index: 1000;
-	transition: 0.5s ease-in-out transform;
+    background-color: var(--bg-2);
+    padding: 10px;
+    position: absolute;
+    transform: translateX(0px);
+    right: 10px;
+    top: 20px;
+    width: 400px;
+    height: calc(100vh - 30px);
+    border-radius: 10px;
+    z-index: 1000;
+    transition: 0.5s ease-in-out transform;
 }
 
 .settings-active {
-	transform: translateX(500px);
+    transform: translateX(500px);
 }
 .settings-chevron {
-	cursor: pointer;
-	transition: 0.5s ease;
+    cursor: pointer;
+    transition: 0.5s ease;
 
-	&:active {
-		transform: scale(0.95);
-	}
+    &:active {
+        transform: scale(0.95);
+    }
 }
 
 .settings-nav {
-	min-height: 40px;
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	padding: 0px 10px;
+    min-height: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0px 10px;
 }
 .theme-wrapper {
-	cursor: pointer;
-	background-color: var(--bg-3);
-	padding: 10px;
-	border-radius: 10px;
+    cursor: pointer;
+    background-color: var(--bg-3);
+    padding: var(--space-3);
+    margin-right: var(--space-4);
+    border-radius: 10px;
+}
+.settings-content{
+    padding: var(--space-5);
+}
+
+.autosave-wrapper{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.switch {
+    position: relative;
+    background-color: var(--bg-3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2px;
+    border: 1px solid var(--border);
+    border-radius: 40px;
+    min-width: 45px;
+    height: var(--space-6);
+    cursor: pointer;
+    outline: none;
+}
+
+.switch-knob{
+    position: absolute;
+    padding: var(--space-3);
+    background-color: var(--text);
+    border-radius: 50%;
+    left: 3px;
+    transition: .2s ease-in-out left, background-color;
+}
+.on{
+    left: 24px;
+    background-color: var(--info);
 }

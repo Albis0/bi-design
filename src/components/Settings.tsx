@@ -5,6 +5,7 @@ import {
 } from "@fluentui/react-icons";
 import { flushSync } from "react-dom";
 import "../styles/settings.css";
+import { useState } from "react";
 
 function Settings({
 	toggleSettings,
@@ -17,6 +18,10 @@ function Settings({
 	theme: string;
 	setTheme: (next: string) => void;
 }) {
+	const [isAutoSaveOn, setIsAutoSaveOn] = useState(
+		localStorage.getItem("isAutoSaveOn") === "true",
+	);
+
 	function changeTheme() {
 		const next = theme === "dark" ? "light" : "dark";
 		if (!document.startViewTransition) {
@@ -43,7 +48,23 @@ function Settings({
 					)}
 				</div>
 			</div>
-			<div className="settings-content"></div>
+			<div className="settings-content">
+				<div className="autosave-wrapper">
+					<span>Auto Save</span>
+					<button
+						type="button"
+						role="switch"
+						aria-checked={isAutoSaveOn}
+						className={"switch"}
+						onClick={() => {
+							localStorage.setItem("isAutoSaveOn", String(isAutoSaveOn));
+							setIsAutoSaveOn(!isAutoSaveOn);
+						}}
+					>
+						<span   className={`switch-knob  ${isAutoSaveOn ? "on" : ""}`} />
+					</button>
+				</div>
+			</div>
 		</div>
 	);
 }
