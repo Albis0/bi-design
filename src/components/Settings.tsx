@@ -3,6 +3,7 @@ import {
 	WeatherMoon20Filled,
 	WeatherSunny20Filled,
 } from "@fluentui/react-icons";
+import { flushSync } from "react-dom";
 import "../styles/settings.css";
 
 function Settings({
@@ -17,7 +18,14 @@ function Settings({
 	setTheme: (next: string) => void;
 }) {
 	function changeTheme() {
-		setTheme(theme === "dark" ? "light" : "dark");
+		const next = theme === "dark" ? "light" : "dark";
+		if (!document.startViewTransition) {
+			setTheme(next);
+			return;
+		}
+		document.startViewTransition(() => {
+			flushSync(() => setTheme(next));
+		});
 	}
 
 	return (

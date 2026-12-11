@@ -1,9 +1,22 @@
-.tabs{
-    display: flex;
-    overflow: hidden;
+.tabs {
+	display: flex;
+	justify-content: space-between;
+	padding-right: 30px;
+	overflow: hidden;
 }
-
-
+.tabs-right {
+	display: flex;
+	justify-content: right;
+	align-items: center;
+	flex: 1;
+	min-width: 0;
+}
+.errorLine {
+	color: var(--error);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
 
 .panel-button {
 	padding: 2px;
